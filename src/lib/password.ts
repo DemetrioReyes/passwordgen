@@ -85,3 +85,39 @@ export function strengthFromEntropy(bits: number): Strength {
   if (bits < 80) return { label: 'Fuerte', level: 3 }
   return { label: 'Muy fuerte', level: 4 }
 }
+
+export type CharKind = 'letter' | 'number' | 'symbol'
+
+export function charKind(c: string): CharKind {
+  if (/[0-9]/.test(c)) return 'number'
+  if (/[a-zA-Z]/.test(c)) return 'letter'
+  return 'symbol'
+}
+
+/** Tiempo estimado para descifrarla por fuerza bruta a 10 mil millones de intentos por segundo. */
+export function crackTime(bits: number): string {
+  if (bits === 0) return '—'
+  const seconds = 2 ** bits / 2 / 1e10
+  const units: [number, string, string][] = [
+    [60, 'segundo', 'segundos'],
+    [60, 'minuto', 'minutos'],
+    [24, 'hora', 'horas'],
+    [365, 'día', 'días'],
+    [100, 'año', 'años'],
+    [10, 'siglo', 'siglos'],
+  ]
+  if (seconds < 1) return 'al instante'
+  let value = seconds
+  for (const [step, one, many] of units) {
+    if (value < step) {
+      const n = Math.floor(value)
+      return `${n} ${n === 1 ? one : many}`
+    }
+    value /= step
+  }
+  // value está ahora en milenios
+  if (value < 1e3) return `${Math.floor(value)} milenios`
+  if (value < 1e6) return 'millones de años'
+  if (value < 1.38e7) return 'miles de millones de años'
+  return 'más que la edad del universo'
+}

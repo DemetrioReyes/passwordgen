@@ -1,1 +1,91 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-paper: #f3efe6;
+  --color-ink: #141414;
+  --color-lime: #c6f432;
+  --color-tangerine: #ff6b2c;
+  --color-cobalt: #2f5bff;
+  --color-muted: #6b675f;
+
+  --shadow-hard: 4px 4px 0 0 var(--color-ink);
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgb(20 20 20 / 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+input[type="range"].range {
+  appearance: none;
+  height: 12px;
+  background: transparent;
+}
+input[type="range"].range::-webkit-slider-runnable-track {
+  height: 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-lime) var(--fill), white var(--fill));
+}
+input[type="range"].range::-moz-range-track {
+  height: 8px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-lime) var(--fill), white var(--fill));
+}
+input[type="range"].range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: white;
+  box-shadow: var(--shadow-hard-sm);
+  cursor: grab;
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: white;
+  box-shadow: var(--shadow-hard-sm);
+  cursor: grab;
+}
+input[type="range"].range:focus-visible {
+  outline: none;
+}
+input[type="range"].range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+@keyframes pop {
+  0% { transform: translateY(4px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-pop { animation: pop 180ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop { animation: none; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 py-3 font-semibold shadow-hard-sm transition-all;
+    @apply hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard;
+    @apply active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+    @apply disabled:cursor-not-allowed disabled:opacity-40 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none;
+    @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cobalt;
+  }
+  .chip {
+    @apply rounded-full border-2 border-ink px-4 py-1 font-mono text-sm font-semibold transition-colors;
+    @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cobalt;
+  }
+}
